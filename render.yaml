@@ -1,0 +1,33 @@
+services:
+  - type: worker
+    name: render-tailscale-exit-node
+    env: docker
+    # We point directly to the official Docker Hub image
+    image:
+      url: docker.io/tailscale/tailscale:stable
+    autoDeploy: false
+    envVars:
+      # Your Headscale pre-authenticated Auth Key
+      - key: TS_AUTHKEY
+        sync: false
+        
+      # Points Tailscale to your Headscale coordination server
+      - key: TS_EXTRA_ARGS
+        value: --login-server=<complete-after> --advertise-exit-node
+        
+      # Forces Tailscale into userspace mode (essential for Render's environment)
+      - key: TS_USERSPACE
+        value: "true"
+        
+      # Prevents the container from overriding Render's default DNS settings
+      - key: TS_ACCEPT_DNS
+        value: "false"
+
+      - key: TS_HOSTNAME
+        value: "exit-node-render"
+
+      - key: TS_KUBE_SECRET
+        value: ""
+
+      - key: TS_STATE_DIR
+        value: "/tmp"
