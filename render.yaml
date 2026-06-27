@@ -1,5 +1,5 @@
 services:
-  - type: wwb
+  - type: web
     plan: free
     name: render-tailscale-exit-node
     runtime: image
