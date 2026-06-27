@@ -1,5 +1,5 @@
 services:
-  - type: worker
+  - type: wwb
     plan: free
     name: render-tailscale-exit-node
     runtime: image
